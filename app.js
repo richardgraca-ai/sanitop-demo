@@ -39,7 +39,26 @@ let category = 'Todos';
 let toastTimer;
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 
+function updateNavigation() {
+ const section = window.location.hash;
+ for (const link of document.querySelectorAll('header nav a')) {
+  const active = link.hash === section &&
+   (!link.dataset.category || link.dataset.category === category);
+  if (active) link.setAttribute('aria-current','location');
+  else link.removeAttribute('aria-current');
+ }
+}
+window.addEventListener('hashchange',updateNavigation);
+
+function updateCount() {
+ const count = $('#count');
+ const quantity = [...cart.values()].reduce((sum,value)=>sum+value,0);
+ count.textContent = quantity;
+ count.hidden = quantity === 0;
+}
+
 function drawCatalog() {
+ updateNavigation();
  const query = normalize($('#search').value);
  const visible = products.filter(p => (category === 'Todos' || p.category === category) && normalize(p.name+' '+p.ref+' '+p.category).includes(query));
  for (const button of $('#categories').children) button.setAttribute('aria-pressed', button.textContent === category);
@@ -54,7 +73,7 @@ function drawCatalog() {
 }
 
 function updateQuote() {
- $('#count').textContent = [...cart.values()].reduce((sum, quantity)=>sum+quantity,0);
+ updateCount();
  quotePreview.hidden = true;
  $('#quote-items').innerHTML = products.filter(p=>cart.has(p.ref)).map(p=>`
   <div class="quote-row"><div><strong>${p.name}</strong><small>${p.ref}</small></div>
@@ -107,7 +126,7 @@ $('#quote-items').addEventListener('change',event=>{
  const quantity = Math.min(999,Math.max(1,Math.trunc(input.valueAsNumber)||1));
  input.value = quantity;
  cart.set(input.dataset.quantity,quantity);
- $('#count').textContent = [...cart.values()].reduce((sum,value)=>sum+value,0);
+ updateCount();
  quotePreview.hidden = true;
 });
 $('#quote-items').addEventListener('click',event=>{
