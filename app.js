@@ -1,6 +1,6 @@
 const productImages = {
  sanita: 'https://kranok.ua/image/cache/data/roca/rocaa34h688000_p-780x650.jpg',
- lavatorio: 'https://absulo.cz/media/catalog/product/cache/b6f282ae83408073a1dcd0368e58e29e/7/0/705200_a32787m000_1.jpg',
+ lavatorio: 'https://media.adeo.com/mkp/dc24a06dfe11d23c8eaeaa7a49769937/media.jpeg?fit=bounds&format=jpg&height=650&quality=80&width=650',
  zantia: 'https://www.zantia.com/storage/families/f1tcb31xlj.png'
 };
 const zantiaCategory = 'Ar condicionado Zantia';
