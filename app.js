@@ -1,13 +1,18 @@
+const productImages = {
+ sanita: 'https://kranok.ua/image/cache/data/roca/rocaa34h688000_p-780x650.jpg',
+ lavatorio: 'https://absulo.cz/media/catalog/product/cache/b6f282ae83408073a1dcd0368e58e29e/7/0/705200_a32787m000_1.jpg',
+ zantia: 'https://www.zantia.com/storage/families/f1tcb31xlj.png'
+};
+const zantiaCategory = 'Ar condicionado Zantia';
 const products = [
- ['CB-01','Casa de banho','Móvel suspenso 60','Formato compacto para espaços reduzidos.','Móvel suspenso · largura ilustrativa de 60 cm','showroom'],
- ['CB-02','Casa de banho','Móvel suspenso 80','Frente em madeira e arrumação sob o lavatório.','Móvel suspenso · largura ilustrativa de 80 cm','ceramica'],
- ['CB-03','Casa de banho','Móvel com lavatório 100','Conjunto com superfície ampla de apoio.','Conjunto suspenso · largura ilustrativa de 100 cm','showroom'],
- ['CB-04','Casa de banho','Sanita compacta','Louça branca para montagem ao chão.','Cerâmica branca · montagem ao chão','ceramica'],
- ['CB-05','Casa de banho','Sanita suspensa','Formato com instalação mural e chão desimpedido.','Cerâmica branca · montagem mural','ceramica'],
- ['AV-01','Climatização','Isolamento tubular 9 mm','Exemplo de isolamento para tubagens de climatização.','Formato tubular · espessura ilustrativa de 9 mm','avac'],
- ['AV-02','Climatização','Isolamento tubular 13 mm','Exemplo de isolamento em diferentes espessuras.','Formato tubular · espessura ilustrativa de 13 mm','avac'],
- ['AV-03','Climatização','Manta isolante 19 mm','Exemplo de manta flexível para superfícies de maior dimensão.','Formato em manta · espessura ilustrativa de 19 mm','avac']
-].map(([ref,category,name,description,spec,image])=>({ref,category,name,description,spec,image}));
+ ['LS-01','Louça sanitária','Sanita suspensa','Formato de instalação mural que deixa o pavimento livre.','Cerâmica branca · instalação mural','sanita'],
+ ['LS-02','Louça sanitária','Lavatório de pousar','Lavatório de cerâmica para instalação sobre bancada.','Cerâmica branca · instalação sobre bancada','lavatorio'],
+ ...[9000,12000,18000,24000].map(capacity => [
+  'ZT-'+capacity,zantiaCategory,'Zantia ASTIN '+capacity.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' BTU/h',
+  'Aparelho mural com compressor DC Inverter para arrefecimento e aquecimento.',
+  'Fluido R32 · comando remoto · Wi-Fi opcional','zantia'
+ ])
+].map(([ref,category,name,description,spec,image])=>({ref,category,name,description,spec,image:productImages[image]}));
 const $ = selector => document.querySelector(selector);
 const grid = $('#grid');
 const productDialog = $('#product');
@@ -16,7 +21,7 @@ const summary = $('#summary');
 const quotePreview = $('#quote-preview');
 const whatsappLink = $('#quote-whatsapp');
 const feedback = $('#feedback');
-const categories = ['Todos','Casa de banho','Climatização'];
+const categories = ['Todos','Louça sanitária',zantiaCategory];
 const cart = new Map();
 let category = 'Todos';
 let toastTimer;
@@ -29,7 +34,7 @@ function drawCatalog() {
  $('#results').textContent = visible.length ? visible.length + (visible.length === 1 ? ' produto' : ' produtos') : 'Nenhum produto encontrado.';
  grid.innerHTML = visible.map(p => `
   <article class="card">
-   <img src="media/${p.image}.jpg" alt="Imagem ilustrativa" loading="lazy">
+   <img src="${p.image}" alt="Imagem ilustrativa de ${p.name}" loading="lazy">
    <div class="card-body"><p class="meta">${p.ref} · ${p.category}</p><h3>${p.name}</h3>
    <div class="actions"><button class="outline" data-detail="${p.ref}" aria-label="Ver ficha de ${p.name}">Ver ficha</button>
    <button class="button" data-add="${p.ref}" aria-label="Adicionar ${p.name} à cotação">Adicionar</button></div></div>
@@ -63,6 +68,13 @@ for (const label of categories) {
  button.addEventListener('click',()=>{category=label;drawCatalog()});
  $('#categories').append(button);
 }
+for (const link of document.querySelectorAll('[data-category]')) {
+ link.addEventListener('click',()=>{
+  category=link.dataset.category;
+  $('#search').value='';
+  drawCatalog();
+ });
+}
 $('#search').addEventListener('input',drawCatalog);
 grid.addEventListener('click',event=>{
  const button = event.target.closest('button');
@@ -70,7 +82,7 @@ grid.addEventListener('click',event=>{
  const p = products.find(item=>item.ref===(button.dataset.detail || button.dataset.add));
  if (!p) return;
  if (button.dataset.add) { addProduct(p); return; }
- $('#product-content').innerHTML = `<img src="media/${p.image}.jpg" alt="Imagem ilustrativa"><p class="eyebrow">${p.category} · ${p.ref}</p><h2>${p.name}</h2><p>${p.description}</p><p class="muted">${p.spec}</p><button type="button" class="button">Adicionar à cotação</button>`;
+ $('#product-content').innerHTML = `<img src="${p.image}" alt="Imagem ilustrativa de ${p.name}"><p class="eyebrow">${p.category} · ${p.ref}</p><h2>${p.name}</h2><p>${p.description}</p><p class="muted">${p.spec}</p>${p.category === zantiaCategory ? '<p><a href="https://www.zantia.com/storage/documents/g3pcpl4mk0.pdf#page=13" target="_blank" rel="noopener">Consultar catálogo Zantia</a></p>' : ''}<button type="button" class="button">Adicionar à cotação</button>`;
  $('#product-content button').addEventListener('click',()=>{addProduct(p);productDialog.close()});
  productDialog.showModal();
 });
