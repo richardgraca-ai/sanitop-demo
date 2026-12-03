@@ -99,7 +99,7 @@ grid.addEventListener('click',event=>{
  productDialog.showModal();
 });
 
-for (const id of ['#quote-open','#pro-open']) $(id).addEventListener('click',()=>{updateQuote();quote.showModal()});
+for (const id of ['#quote-open','#pro-open','#sinergia-open']) $(id).addEventListener('click',()=>{updateQuote();quote.showModal()});
 for (const dialog of [productDialog,quote]) dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
 $('#quote-items').addEventListener('change',event=>{
  const input = event.target;
