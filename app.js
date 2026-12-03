@@ -5,6 +5,8 @@ const productImages = {
  bide: 'https://www.materialia.pt/image/cache/catalog/Produtos/ROCA/BPA357685000-1000x1000.png',
  pedestal: 'https://cdn.habitium.com/556052/lavatorio-com-pedestal-e-52-cm-fabricado-em-porcelana-de-cor-branca-victoria-roca.jpg?sto=true&width=1500',
  rectangular: 'https://cdn.habitium.com/ie/294656-thickbox_default/roca-square-countertop-wash-basin-60x37.jpg',
+ velvet: 'https://www.sanitana.pt/SanitanaResourceServlet/resources/getTransformation?idObject=73a74188ae7bae92e26214c85df64d70&trName=TF_Mob_prod_xxl_v2',
+ matrix: 'https://www.tilewarehouse.co.nz/assets/Product-Resources/Unika-Bathware/UNIKA-TOILETS/NAPOLI-SQUARE-TOILET-2336.jpg',
  zantia: 'https://www.zantia.com/storage/families/f1tcb31xlj.png'
 };
 const zantiaCategory = 'Ar condicionado Zantia';
@@ -15,6 +17,8 @@ const products = [
  ["LS-04","Louça sanitária","Bidé suspenso","Bidé com fixação mural que deixa o pavimento livre.","Cerâmica branca · instalação mural","bide"],
  ["LS-05","Louça sanitária","Lavatório com pedestal","Lavatório apoiado sobre pedestal para casa de banho.","Porcelana branca · com pedestal","pedestal"],
  ["LS-06","Louça sanitária","Lavatório rectangular de pousar","Lavatório de linhas rectas para montagem sobre bancada.","Cerâmica branca · instalação sobre bancada","rectangular"],
+ ['LS-07','Louça sanitária','Lavatório mural Velvet — Sanitana','Lavatório de instalação mural da linha Velvet. A fotografia mostra uma variante da linha.','Sanitana · instalação mural · medida sob consulta','velvet'],
+ ['LS-08','Louça sanitária','Sanita Matrix Quadrada','Sanita de linhas quadradas divulgada pela SANITOP. A fotografia mostra um modelo de referência visual.','Marca e referência técnica sob confirmação','matrix'],
  ...[9000,12000,18000,24000].map(capacity => [
   'ZT-'+capacity,zantiaCategory,'Zantia ASTIN '+capacity.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' BTU/h',
   'Aparelho mural com compressor DC Inverter para arrefecimento e aquecimento.',
@@ -43,7 +47,7 @@ function drawCatalog() {
  grid.innerHTML = visible.map(p => `
   <article class="card">
    <img src="${p.image}" alt="Imagem ilustrativa de ${p.name}" loading="lazy">
-   <div class="card-body"><p class="meta">${p.ref} · ${p.category}</p><h3>${p.name}</h3>
+   <div class="card-body"><p class="meta">${p.ref} · ${p.category}</p><h3>${p.name}</h3>${p.ref === "LS-08" ? '<p class="meta">Fotografia de modelo semelhante</p>' : ''}
    <div class="actions"><button class="outline" data-detail="${p.ref}" aria-label="Ver ficha de ${p.name}">Ver ficha</button>
    <button class="button" data-add="${p.ref}" aria-label="Adicionar ${p.name} à cotação">Adicionar</button></div></div>
   </article>`).join('');
