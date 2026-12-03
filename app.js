@@ -1,12 +1,20 @@
 const productImages = {
  sanita: 'https://kranok.ua/image/cache/data/roca/rocaa34h688000_p-780x650.jpg',
  lavatorio: 'https://media.adeo.com/mkp/dc24a06dfe11d23c8eaeaa7a49769937/media.jpeg?fit=bounds&format=jpg&height=650&quality=80&width=650',
+ sanitaChao: 'https://www.batinea.com/141994-large_default/wc-a-poser-compact-sans-bride-sortie-reversible-roca-ona-blanc-mat-avec-abattant-frein-de-chute.jpg',
+ bide: 'https://www.materialia.pt/image/cache/catalog/Produtos/ROCA/BPA357685000-1000x1000.png',
+ pedestal: 'https://cdn.habitium.com/556052/lavatorio-com-pedestal-e-52-cm-fabricado-em-porcelana-de-cor-branca-victoria-roca.jpg?sto=true&width=1500',
+ rectangular: 'https://cdn.habitium.com/ie/294656-thickbox_default/roca-square-countertop-wash-basin-60x37.jpg',
  zantia: 'https://www.zantia.com/storage/families/f1tcb31xlj.png'
 };
 const zantiaCategory = 'Ar condicionado Zantia';
 const products = [
  ['LS-01','Louça sanitária','Sanita suspensa','Formato de instalação mural que deixa o pavimento livre.','Cerâmica branca · instalação mural','sanita'],
  ['LS-02','Louça sanitária','Lavatório de pousar','Lavatório de cerâmica para instalação sobre bancada.','Cerâmica branca · instalação sobre bancada','lavatorio'],
+ ["LS-03","Louça sanitária","Sanita compacta de chão","Modelo compacto com instalação ao chão.","Cerâmica branca · instalação ao chão","sanitaChao"],
+ ["LS-04","Louça sanitária","Bidé suspenso","Bidé com fixação mural que deixa o pavimento livre.","Cerâmica branca · instalação mural","bide"],
+ ["LS-05","Louça sanitária","Lavatório com pedestal","Lavatório apoiado sobre pedestal para casa de banho.","Porcelana branca · com pedestal","pedestal"],
+ ["LS-06","Louça sanitária","Lavatório rectangular de pousar","Lavatório de linhas rectas para montagem sobre bancada.","Cerâmica branca · instalação sobre bancada","rectangular"],
  ...[9000,12000,18000,24000].map(capacity => [
   'ZT-'+capacity,zantiaCategory,'Zantia ASTIN '+capacity.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' BTU/h',
   'Aparelho mural com compressor DC Inverter para arrefecimento e aquecimento.',
