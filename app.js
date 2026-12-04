@@ -173,7 +173,16 @@ let galleryTimer;
 let galleryPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function showGallerySlide(direction) {
- const next = (galleryIndex + direction + gallerySlides.length) % gallerySlides.length;
+ let next = galleryIndex;
+ for (let offset = 1; offset < gallerySlides.length; offset += 1) {
+  const index = (galleryIndex + direction * offset + gallerySlides.length) % gallerySlides.length;
+  const image = gallerySlides[index];
+  if (image.complete && image.naturalWidth > 0) {
+   next = index;
+   break;
+  }
+ }
+ if (next === galleryIndex) return;
  gallerySlides[galleryIndex].classList.remove('is-current');
  gallerySlides[galleryIndex].setAttribute('aria-hidden','true');
  gallerySlides[next].classList.add('is-current');
@@ -186,10 +195,7 @@ function scheduleGallery() {
  clearInterval(galleryTimer);
  galleryPause.textContent = galleryPaused ? 'Reproduzir' : 'Pausar';
  if (!galleryPaused && !document.hidden) {
-  galleryTimer = setInterval(() => {
-   const next = gallerySlides[(galleryIndex + 1) % gallerySlides.length];
-   if (next.complete && next.naturalWidth) showGallerySlide(1);
-  }, 5500);
+  galleryTimer = setInterval(() => showGallerySlide(1), 5500);
  }
 }
 
