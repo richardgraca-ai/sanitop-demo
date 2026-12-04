@@ -170,7 +170,9 @@ const galleryPosition = gallery.querySelector('.hero-slide-position');
 const galleryPause = gallery.querySelector('[data-slide-pause]');
 let galleryIndex = 0;
 let galleryTimer;
-let galleryPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedGalleryMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let galleryPaused = reducedGalleryMotion.matches;
+let galleryAnimations = [];
 
 function showGallerySlide(direction) {
  let next = galleryIndex;
@@ -183,10 +185,27 @@ function showGallerySlide(direction) {
   }
  }
  if (next === galleryIndex) return;
- gallerySlides[galleryIndex].classList.remove('is-current');
- gallerySlides[galleryIndex].setAttribute('aria-hidden','true');
- gallerySlides[next].classList.add('is-current');
- gallerySlides[next].removeAttribute('aria-hidden');
+ const outgoing = gallerySlides[galleryIndex];
+ const incoming = gallerySlides[next];
+ for (const animation of galleryAnimations) animation.cancel();
+ galleryAnimations = [];
+ outgoing.classList.remove('is-current');
+ outgoing.setAttribute('aria-hidden','true');
+ incoming.classList.add('is-current');
+ incoming.removeAttribute('aria-hidden');
+ if (!reducedGalleryMotion.matches && typeof incoming.animate === 'function') {
+  const motion = { duration: 700, easing: 'cubic-bezier(.25,.65,.35,1)' };
+  galleryAnimations = [
+   outgoing.animate([
+    { transform: 'translateX(0)', visibility: 'visible' },
+    { transform: 'translateX(' + (-direction * 100) + '%)', visibility: 'visible' }
+   ], motion),
+   incoming.animate([
+    { transform: 'translateX(' + (direction * 100) + '%)' },
+    { transform: 'translateX(0)' }
+   ], motion)
+  ];
+ }
  galleryIndex = next;
  galleryPosition.textContent = (galleryIndex + 1) + ' / ' + gallerySlides.length;
 }
